@@ -1,0 +1,12 @@
+node_modules/
+.verify-build/
+.rollback-archives/
+.asset-work/*
+!.asset-work/verify-*.mjs
+!.asset-work/prepare_assets.py
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

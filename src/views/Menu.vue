@@ -85,7 +85,7 @@
     </el-drawer>
 
     <!-- 详情弹窗 -->
-    <el-dialog v-model="showDetail" :title="currentItem?.name" width="500px">
+    <el-dialog v-model="showDetail" :title="currentItem?.name" width="min(500px, 90vw)">
       <img v-if="currentItem" :src="currentItem.image" :alt="currentItem.name" style="width: 100%; border-radius: 12px; margin-bottom: 20px">
       <p v-if="currentItem" style="color: #666; line-height: 1.8">{{ currentItem.desc }}</p>
       <p v-if="currentItem" style="color: #FF6B35; font-size: 24px; font-weight: bold; margin-top: 20px">

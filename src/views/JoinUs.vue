@@ -1,836 +1,95 @@
 <template>
-  <div class="join-us-page">
-    <Header />
-    
-    <div class="page-header">
-      <img src="/images/招聘背景.png" alt="锦点招聘 - 寻找优秀的你" class="banner-image">
-    </div>
+  <div class="careers-page">
+    <section class="careers-hero">
+      <div class="wrap careers-hero-grid">
+        <div class="careers-hero-copy">
+          <p v-reveal class="eyebrow"><span></span> LIFE AT JINDIAN · 加入锦点</p>
+          <h1 v-reveal="60" class="heading-1">与热爱同行，<br>让未来<span>有滋有味。</span></h1>
+          <p v-reveal="120" class="body-3">从厨房出品到项目运营，从客户沟通到职能支持，<br>让专业找到舞台，让热爱融入事业。</p>
+          <div v-reveal="180" class="career-hero-actions"><a class="button" href="#opportunities">探索职业机会 <span>↓</span></a><span class="caption-4">期待你的经验与灵感，在锦点继续生长。</span></div>
+        </div>
+        <div v-reveal="120" class="career-visual-wrap">
+          <RecruitmentPoster />
+          <div class="career-visual-note caption-4">锦点职业主题插画 · 以专业汇聚团队</div>
+        </div>
+      </div>
+      <div class="wrap career-page-index caption-4"><span>锦点餐饮 / 职业与成长</span><span>以专业彼此支持，以热爱共同成长。</span></div>
+    </section>
 
-    <div class="container">
-      <section class="culture-section">
-        <h2 class="section-title">🐟 为什么选择锦点</h2>
-        <div class="culture-grid">
-          <div class="culture-card">
-            <div class="culture-icon">🌟</div>
-            <h3>你的舞台 你做主</h3>
-            <p>扁平化管理，你的创意直接落地，在这里每个人都是主角</p>
-          </div>
-          <div class="culture-card">
-            <div class="culture-icon"></div>
-            <h3>美食管够 不长胖</h3>
-            <p>每日免费员工餐，专业大厨精心烹制，让你每天都有期待</p>
-          </div>
-          <div class="culture-card">
-            <div class="culture-icon">📈</div>
-            <h3>成长不设天花板</h3>
-            <p>完善的导师制和培训体系，从新手到大神，我们陪你一起升级</p>
-          </div>
-          <div class="culture-card">
-            <div class="culture-icon"></div>
-            <h3>玩得嗨 学得快</h3>
-            <p>团建轰趴、生日会、节日派对，工作生活两不误</p>
+    <section class="section careers-belief">
+      <div class="wrap">
+        <div v-reveal class="section-head"><div><p class="eyebrow"><span></span> 我们看重的</p><h2 class="heading-2">保持热爱，主动探索，<br>与团队<span class="clay-text">共同成长。</span></h2></div><p class="section-lead">汇聚不同专业与经验，<br>一起丰富团餐服务的更多可能。</p></div>
+        <div class="career-values">
+          <article v-for="(value, index) in beliefs" :key="value.title" v-reveal="index * 60" v-interactive class="glass-panel career-value"><div data-tilt-content><div class="career-value-top"><BrandIcon :name="value.icon" /><span class="caption-4">0{{ index + 1 }}</span></div><h3 class="heading-5">{{ value.title }}</h3><p class="body-3">{{ value.description }}</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="opportunities" class="section opportunities" aria-labelledby="opportunities-title">
+      <div class="wrap">
+        <div v-reveal class="section-head"><div><p class="eyebrow"><span></span> FIND YOUR PLACE</p><h2 id="opportunities-title" class="heading-2">让你的专业，<span class="clay-text">找到方向。</span></h2></div><p class="section-lead">从一线出品到运营支持，<br>探索与你的能力和兴趣相契合的方向。</p></div>
+        <div class="opportunities-grid">
+          <aside class="career-filter glass-panel" aria-label="筛选岗位">
+            <label for="career-search" class="title-4">搜索岗位</label>
+            <div class="career-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="6" /><path d="m15 15 5 5" /></svg><input id="career-search" v-model="query" type="search" placeholder="职位或关键词" autocomplete="off"></div>
+            <p class="caption-3 filter-label">按职业方向查看</p>
+            <div class="career-filter-options" role="group" aria-label="职业方向"><button v-for="category in careerCategories" :key="category" type="button" :aria-pressed="activeCategory === category" @click="activeCategory = category"><span>{{ category }}</span><span aria-hidden="true">↗</span></button></div>
+            <p class="caption-4 filter-note">工作地点：上海<br>具体项目与安排请邮件沟通。</p>
+          </aside>
+          <div class="career-results">
+            <p class="career-result-count caption-4" role="status">{{ activeCategory }} <span>·</span> {{ filtered.length }} 个岗位方向</p>
+            <div v-if="filtered.length" class="career-role-list">
+              <details v-for="job in filtered" :key="job.id" v-interactive class="role-card glass-panel" :open="expanded === job.id">
+                <summary @click.prevent="expanded = expanded === job.id ? null : job.id">
+                  <div class="role-heading"><span class="role-code caption-4">{{ job.code }}</span><h3 class="heading-5">{{ job.title }}</h3><div class="role-meta caption-4"><span>{{ job.location }}</span><span>{{ job.type }}</span><span>{{ job.category }}</span></div></div><span class="role-toggle" aria-hidden="true"><span></span><span></span></span>
+                </summary>
+                <div class="role-detail">
+                  <p class="role-brief title-3">{{ job.brief }}</p>
+                  <div class="role-description-grid"><div><h4 class="title-4">你将参与</h4><ul><li v-for="item in job.responsibilities" :key="item" class="body-6">{{ item }}</li></ul></div><div><h4 class="title-4">我们期待</h4><ul><li v-for="item in job.requirements" :key="item" class="body-6">{{ item }}</li></ul></div></div>
+                  <div class="role-detail-footer"><div class="role-keywords"><span v-for="keyword in job.keywords" :key="keyword" class="caption-4">{{ keyword }}</span></div><a class="button" :href="applicationLink(job.title)">邮件咨询此岗位 <span>↗</span></a></div>
+                </div>
+              </details>
+            </div>
+            <div v-else class="career-empty glass-panel"><BrandIcon name="leaf" /><h3 class="heading-5">探索更多职业方向</h3><p class="body-3">没有找到对应的岗位方向。你也可以直接发邮件介绍自己。</p><button class="button" type="button" @click="query = ''; activeCategory = '全部方向'">重置筛选 <span>↗</span></button></div>
+            <p class="career-job-note caption-4">具体在招状态、工作地点、薪资待遇与任职安排，以招聘沟通为准。</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="growth-section">
-        <h2 class="section-title">🌊 锦鲤成长路径</h2>
-        <div class="timeline">
-          <div class="timeline-item" v-for="(step, index) in growthSteps" :key="index">
-            <div class="timeline-dot" :class="{ 'active': index === 0 }">
-              <span class="dot-icon">{{ step.icon }}</span>
-            </div>
-            <div class="timeline-content">
-              <span class="timeline-tag">{{ step.tag }}</span>
-              <h3>{{ step.title }}</h3>
-              <p>{{ step.desc }}</p>
-            </div>
-          </div>
-        </div>
-      </section>
+    <section class="section career-process">
+      <div class="wrap"><div v-reveal class="section-head"><div><p class="eyebrow"><span></span> START A CONVERSATION</p><h2 class="heading-2">下一步，<br>先让我们认识你。</h2></div><a class="text-link" :href="applicationLink()">发送自荐邮件 <span>↗</span></a></div><ol class="career-process-grid"><li v-for="(step, index) in steps" :key="step.title" v-reveal="index * 80"><span class="process-step-number heading-3">0{{ index + 1 }}</span><h3 class="heading-5">{{ step.title }}</h3><p class="body-3">{{ step.description }}</p><span v-if="index < steps.length - 1" class="career-step-arrow" aria-hidden="true">→</span></li></ol></div>
+    </section>
 
-      <section class="jobs-section">
-        <h2 class="section-title">✨ 锦鲤岗位</h2>
-        <div class="jobs-grid">
-          <div class="job-card" v-for="job in jobs" :key="job.title">
-            <div class="job-header">
-              <h3>{{ job.title }}</h3>
-              <div class="job-tags">
-                <span class="job-tag">{{ job.type }}</span>
-                <span class="job-badge">{{ job.badge }}</span>
-              </div>
-            </div>
-            <div class="job-meta">
-              <span class="meta-item">📍 {{ job.location }}</span>
-              <span class="meta-item">💰 {{ job.salary }}</span>
-            </div>
-            <div class="job-desc">
-              <h4>🌊 做什么</h4>
-              <ul>
-                <li v-for="item in job.desc" :key="item">{{ item }}</li>
-              </ul>
-            </div>
-            <div class="job-actions">
-              <el-button type="primary" size="large" @click="applyJob(job)">
-                🎣 立即投递
-              </el-button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <section class="section career-faq"><div class="wrap career-faq-grid"><div v-reveal><p class="eyebrow"><span></span> 你可能想了解</p><h2 class="heading-2">了解更多，<br>让下一步更清晰。</h2></div><div><details v-for="item in faqs" :key="item.question" class="career-faq-item"><summary class="title-3">{{ item.question }}<span aria-hidden="true">＋</span></summary><p class="body-3">{{ item.answer }}</p></details></div></div></section>
 
-      <section class="stories-section">
-        <h2 class="section-title">💬 锦鲤说</h2>
-        <div class="stories-grid">
-          <div class="story-card" v-for="story in stories" :key="story.name">
-            <div class="story-avatar">{{ story.avatar }}</div>
-            <div class="story-content">
-              <p class="story-quote">"{{ story.quote }}"</p>
-              <div class="story-author">
-                <span class="author-name">{{ story.name }}</span>
-                <span class="author-role">{{ story.role }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="perks-section">
-        <h2 class="section-title"> 锦鲤专属福利</h2>
-        <div class="perks-grid">
-          <div class="perk-item" v-for="perk in perks" :key="perk.title">
-            <div class="perk-icon">{{ perk.icon }}</div>
-            <h3>{{ perk.title }}</h3>
-            <p>{{ perk.desc }}</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta-section">
-        <div class="cta-content">
-          <h2>准备好了吗？</h2>
-          <p>来锦点，做最幸运的那条锦鲤</p>
-          <el-button type="primary" size="large" class="cta-btn">
-            🐟 马上加入我们
-          </el-button>
-        </div>
-      </section>
-    </div>
-
-    <Footer />
+    <section class="cta career-cta"><div v-reveal class="wrap cta-inner"><div><p class="eyebrow light"><span></span> 期待与你相遇</p><h2 class="heading-2">带着热爱出发，<br>在锦点开启新一程。</h2></div><div><a class="button button-light" :href="applicationLink()">向锦点介绍自己 <span>↗</span></a><p class="caption-4 career-email">sunkai@jindianfood.cn</p></div></div></section>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { ElMessage } from 'element-plus'
-import Header from '@/components/Header.vue'
-import Footer from '@/components/Footer.vue'
-
-const growthSteps = ref([
-  {
-    icon: '',
-    tag: '第1个月',
-    title: '锦鲤入池',
-    desc: '入职培训、导师配对、熟悉团队，开启你的锦鲤之旅'
-  },
-  {
-    icon: '🐟',
-    tag: '第3个月',
-    title: '锦鲤摆尾',
-    desc: '独立负责项目，展现你的才华，开始发光发热'
-  },
-  {
-    icon: '🐠',
-    tag: '第6个月',
-    title: '锦鲤跃动',
-    desc: '承担更多责任，参与核心项目，成为团队中坚力量'
-  },
-  {
-    icon: '🎏',
-    tag: '第12个月',
-    title: '锦鲤化龙',
-    desc: '晋升机会、薪资调整，从锦鲤到龙，完成华丽蜕变'
-  }
-])
-
-const jobs = ref([
-  {
-    title: '团餐项目锦鲤',
-    badge: '热招',
-    type: '全职',
-    location: '上海',
-    salary: '15-25K',
-    desc: [
-      '负责团餐项目的整体规划和执行',
-      '协调厨房、配送、客户服务等各环节',
-      '维护客户关系，提升客户满意度',
-      '有团餐或餐饮管理经验者优先'
-    ]
-  },
-  {
-    title: '美食研发官',
-    badge: '核心',
-    type: '全职',
-    location: '上海',
-    salary: '12-20K',
-    desc: [
-      '负责新菜品的研发和菜单更新',
-      '根据季节和客户需求调整菜品',
-      '控制菜品成本和质量',
-      '有中餐或团餐研发经验者优先'
-    ]
-  },
-  {
-    title: '业务拓展锦鲤',
-    badge: '热招',
-    type: '全职',
-    location: '上海',
-    salary: '10-20K+提成',
-    desc: [
-      '开发企业团餐客户',
-      '跟进客户需求，提供定制方案',
-      '维护长期合作关系',
-      '有B端销售经验者优先'
-    ]
-  },
-  {
-    title: '配送指挥官',
-    badge: '急招',
-    type: '全职',
-    location: '上海',
-    salary: '8-12K',
-    desc: [
-      '负责餐品配送的路线规划和调度',
-      '协调配送人员，确保准时送达',
-      '处理配送过程中的突发问题',
-      '有物流或配送经验者优先'
-    ]
-  },
-  {
-    title: 'HR小锦鲤',
-    badge: '新',
-    type: '全职',
-    location: '上海',
-    salary: '8-12K',
-    desc: [
-      '负责招聘、培训、绩效考核等HR工作',
-      '完善员工福利和企业文化建设',
-      '处理员工关系',
-      '有人力资源相关经验优先'
-    ]
-  },
-  {
-    title: '锦鲤实习生',
-    badge: '新',
-    type: '实习',
-    location: '上海',
-    salary: '150-200元/天',
-    desc: [
-      '参与各部门的日常工作',
-      '接受系统的培训和指导',
-      '有转正机会',
-      '2025/2026届毕业生优先'
-    ]
-  }
-])
-
-const stories = ref([
-  {
-    avatar: '👩‍💼',
-    quote: '加入锦点是我做过最正确的决定！从实习生到项目经理，只用了8个月，团队氛围超棒！',
-    name: '小林',
-    role: '团餐项目经理 · 入职1年'
-  },
-  {
-    avatar: '👨‍',
-    quote: '每天都能研发新菜品，还能看到客户满意的笑容，这就是我热爱这份工作的原因！',
-    name: '大厨阿杰',
-    role: '美食研发官 · 入职2年'
-  },
-  {
-    avatar: '👩‍',
-    quote: '锦点的成长路径很清晰，导师制让我快速上手，现在已经是团队骨干了！',
-    name: '小王',
-    role: '业务拓展 · 入职1.5年'
-  }
-])
-
-const perks = ref([
-  {
-    icon: '🍱',
-    title: '锦鲤专属食堂',
-    desc: '每天免费享用美味团餐'
-  },
-  {
-    icon: '💰',
-    title: '锦鲤薪资池',
-    desc: '薪资+绩效奖金+年终奖'
-  },
-  {
-    icon: '📚',
-    title: '锦鲤修炼营',
-    desc: '入职培训+技能提升培训'
-  },
-  {
-    icon: '🏖️',
-    title: '锦鲤假期',
-    desc: '法定年假+公司福利假'
-  },
-  {
-    icon: '🎂',
-    title: '锦鲤生日会',
-    desc: '生日会+生日礼品'
-  },
-  {
-    icon: '🎊',
-    title: '锦鲤派对',
-    desc: '定期团建+年会'
-  },
-  {
-    icon: '🩺',
-    title: '锦鲤健康包',
-    desc: '每年一次全面体检'
-  },
-  {
-    icon: '🚇',
-    title: '锦鲤出行补贴',
-    desc: '交通+通讯补贴'
-  }
-])
-
-const applyJob = (job) => {
-  ElMessage.success(`🎉 恭喜！您已投递「${job.title}」！准备成为锦点锦鲤吧！`)
-}
+import { computed, ref } from 'vue'
+import BrandIcon from '@/components/BrandIcon.vue'
+import RecruitmentPoster from '@/components/RecruitmentPoster.vue'
+import { careerCategories, filterCareers, applicationLink } from '@/data/careers'
+const query = ref('')
+const activeCategory = ref('全部方向')
+const expanded = ref('operations')
+const filtered = computed(() => filterCareers(activeCategory.value, query.value))
+const beliefs = [
+  { icon: 'heart', title: '专注细节，积累专业', description: '从交接核对到需求沟通，重视每一次执行，在日常实践中不断积累专业能力。' },
+  { icon: 'people', title: '彼此支持，协作共进', description: '让厨房、现场与职能团队充分交流，以各自的专业支持共同目标。' },
+  { icon: 'bulb', title: '持续学习，探索新意', description: '保持好奇，分享经验，在实际项目中探索方法，让新想法拥有实践的机会。' }
+]
+const steps = [
+  { title: '介绍自己', description: '邮件注明意向岗位、相关经历和可到岗时间，并附上简历。' },
+  { title: '交流期待', description: '交流相关经历、职业期待与岗位内容，充分了解双方的需求与实际安排。' },
+  { title: '确认下一步', description: '结合沟通结果推进后续面试，并确认工作地点与到岗安排。' }
+]
+const faqs = [
+  { question: '没有团餐经验，也可以联系吗？', answer: '可以先了解岗位职责与要求。请在邮件中介绍你的相关经历、能力与兴趣，让我们更好地了解你。' },
+  { question: '工作地点和工作安排如何确认？', answer: '岗位方向以上海为主，具体工作地点、项目安排及工作时间请在招聘沟通中确认。' },
+  { question: '应聘邮件需要准备哪些内容？', answer: '建议使用“意向岗位＋姓名”作为邮件主题，正文说明联系方式、相关经历和可到岗时间，并附上简历。实习申请可一并说明可实习周期。' },
+  { question: '暂时没有找到合适的方向怎么办？', answer: '欢迎发送自荐邮件，介绍你的专业背景和希望从事的工作。具体机会及后续安排请通过邮件沟通。' }
+]
 </script>
-
-<style scoped>
-.page-header {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-}
-
-.banner-image {
-  width: 100vw;
-  max-width: none;
-  height: auto;
-  display: block;
-  margin-left: calc(-50vw + 50%);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 80px 20px;
-}
-
-.section-title {
-  text-align: center;
-  font-size: 36px;
-  font-weight: 700;
-  margin-bottom: 50px;
-  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.culture-section,
-.perks-section,
-.growth-section,
-.stories-section {
-  margin-bottom: 100px;
-}
-
-.culture-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-}
-
-.culture-card {
-  background: white;
-  padding: 40px 30px;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.culture-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, #FF6B35 0%, #F7931E 50%, #FFB84D 100%);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-
-.culture-card:hover::before {
-  transform: scaleX(1);
-}
-
-.culture-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 12px 40px rgba(255, 107, 53, 0.15);
-}
-
-.culture-icon {
-  font-size: 48px;
-  margin-bottom: 20px;
-}
-
-.culture-card h3 {
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 12px;
-  color: #1a1a1a;
-}
-
-.culture-card p {
-  font-size: 15px;
-  color: #666;
-  line-height: 1.7;
-  margin: 0;
-}
-
-.timeline {
-  display: flex;
-  justify-content: space-between;
-  position: relative;
-  padding: 0 20px;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  top: 40px;
-  left: 60px;
-  right: 60px;
-  height: 4px;
-  background: linear-gradient(90deg, #FF6B35 0%, #F7931E 50%, #FFB84D 100%);
-  border-radius: 2px;
-}
-
-.timeline-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  flex: 1;
-  position: relative;
-}
-
-.timeline-dot {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: white;
-  border: 4px solid #FF6B35;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  position: relative;
-  z-index: 1;
-  transition: all 0.3s ease;
-}
-
-.timeline-dot.active {
-  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
-  transform: scale(1.1);
-}
-
-.dot-icon {
-  font-size: 36px;
-}
-
-.timeline-content {
-  max-width: 200px;
-}
-
-.timeline-tag {
-  display: inline-block;
-  padding: 4px 12px;
-  background: linear-gradient(135deg, #FFE066 0%, #FFCC33 100%);
-  color: #8B5A00;
-  border-radius: 15px;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.timeline-content h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin-bottom: 8px;
-}
-
-.timeline-content p {
-  font-size: 14px;
-  color: #666;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.jobs-section {
-  margin-bottom: 100px;
-}
-
-.jobs-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
-}
-
-.job-card {
-  background: white;
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
-  position: relative;
-}
-
-.job-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
-  border-color: #FF6B35;
-}
-
-.job-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-  gap: 15px;
-}
-
-.job-header h3 {
-  font-size: 22px;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin: 0;
-  flex: 1;
-}
-
-.job-tags {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.job-tag {
-  display: inline-block;
-  padding: 5px 15px;
-  background: linear-gradient(135deg, #FFE066 0%, #FFCC33 100%);
-  color: #8B5A00;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.job-badge {
-  padding: 5px 14px;
-  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
-  color: white;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.job-meta {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 25px;
-}
-
-.meta-item {
-  font-size: 15px;
-  color: #666;
-}
-
-.job-desc h4 {
-  font-size: 16px;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin-bottom: 12px;
-}
-
-.job-desc ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.job-desc li {
-  position: relative;
-  padding-left: 20px;
-  color: #666;
-  font-size: 15px;
-  line-height: 1.8;
-  margin-bottom: 6px;
-}
-
-.job-desc li::before {
-  content: '•';
-  position: absolute;
-  left: 0;
-  color: #FF6B35;
-  font-weight: bold;
-}
-
-.job-actions {
-  margin-top: 30px;
-  padding-top: 25px;
-  border-top: 1px solid #f0f0f0;
-}
-
-.job-actions .el-button {
-  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
-  border: none;
-  width: 100%;
-  border-radius: 12px;
-  font-weight: 600;
-}
-
-.job-actions .el-button:hover {
-  background: linear-gradient(135deg, #e55a2b 0%, #e08318 100%);
-}
-
-.stories-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-
-.story-card {
-  background: white;
-  padding: 35px;
-  border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.story-card::before {
-  content: '"';
-  position: absolute;
-  top: 15px;
-  left: 20px;
-  font-size: 60px;
-  color: #FF6B35;
-  opacity: 0.2;
-  font-family: Georgia, serif;
-  line-height: 1;
-}
-
-.story-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 40px rgba(255, 107, 53, 0.15);
-}
-
-.story-avatar {
-  font-size: 48px;
-  margin-bottom: 20px;
-}
-
-.story-quote {
-  font-size: 15px;
-  color: #333;
-  line-height: 1.8;
-  margin-bottom: 20px;
-  font-style: italic;
-}
-
-.story-author {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.author-name {
-  font-size: 16px;
-  font-weight: 700;
-  color: #1a1a1a;
-}
-
-.author-role {
-  font-size: 13px;
-  color: #FF6B35;
-  font-weight: 600;
-}
-
-.perks-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-}
-
-.perk-item {
-  background: white;
-  padding: 35px 25px;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
-}
-
-.perk-item:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 40px rgba(255, 107, 53, 0.15);
-}
-
-.perk-icon {
-  font-size: 42px;
-  margin-bottom: 15px;
-}
-
-.perk-item h3 {
-  font-size: 18px;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin-bottom: 8px;
-}
-
-.perk-item p {
-  font-size: 14px;
-  color: #666;
-  margin: 0;
-}
-
-.cta-section {
-  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #FFB84D 100%);
-  border-radius: 24px;
-  padding: 60px 40px;
-  text-align: center;
-}
-
-.cta-content h2 {
-  font-size: 32px;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 15px;
-}
-
-.cta-content p {
-  font-size: 18px;
-  color: rgba(255, 255, 255, 0.95);
-  margin-bottom: 30px;
-}
-
-.cta-btn {
-  background: white !important;
-  color: #FF6B35 !important;
-  border: none !important;
-  font-weight: 700 !important;
-  padding: 15px 40px !important;
-  font-size: 16px !important;
-  border-radius: 30px !important;
-}
-
-.cta-btn:hover {
-  background: #FFF5F0 !important;
-  transform: scale(1.05);
-}
-
-@media (max-width: 992px) {
-  .culture-grid,
-  .perks-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .jobs-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .plan-stats {
-    gap: 40px;
-  }
-  
-  .stories-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .timeline {
-    flex-direction: column;
-    gap: 30px;
-    align-items: flex-start;
-    padding-left: 40px;
-  }
-  
-  .timeline::before {
-    top: 0;
-    bottom: 0;
-    left: 40px;
-    right: auto;
-    width: 4px;
-    height: 100%;
-  }
-  
-  .timeline-item {
-    flex-direction: row;
-    text-align: left;
-    gap: 20px;
-  }
-  
-  .timeline-dot {
-    margin-bottom: 0;
-    flex-shrink: 0;
-  }
-}
-
-@media (max-width: 768px) {
-  .plan-title {
-    font-size: 36px;
-  }
-  
-  .plan-subtitle {
-    font-size: 18px;
-  }
-  
-  .culture-grid,
-  .perks-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .job-card {
-    padding: 30px 25px;
-  }
-  
-  .job-meta {
-    flex-direction: column;
-    gap: 8px;
-  }
-  
-  .job-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  
-  .job-tags {
-    align-self: flex-start;
-  }
-  
-  .plan-stats {
-    gap: 30px;
-    flex-wrap: wrap;
-  }
-  
-  .plan-stats .stat-number {
-    font-size: 32px;
-  }
-}
-</style>

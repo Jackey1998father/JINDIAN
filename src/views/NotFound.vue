@@ -1,0 +1,1 @@
+<template><section class="page-hero"><div v-reveal class="wrap"><p class="eyebrow"><span></span> 404</p><h1>页面暂未找到，<br>精彩仍在继续。</h1><p>返回首页，继续探索锦点的美味日常。</p><RouterLink class="button" to="/">返回首页 <span>↗</span></RouterLink></div></section></template>

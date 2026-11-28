@@ -1,0 +1,23 @@
+.home-page .intro{overflow:clip}
+.scroll-title .scroll-title-line{display:block;color:inherit}
+.scroll-title .scroll-title-segment,.scroll-title .scroll-letter{color:inherit}
+.scroll-title .scroll-title-accent{color:var(--clay)}
+.scroll-title .scroll-letter{display:inline-block;white-space:pre}
+.intro-copy .scroll-title{color:#294b39}
+.scroll-story-progress{margin-top:28px;display:none;max-width:400px}
+.foreground-scroll-ready .scroll-story-progress{display:block}
+.scroll-story-meter{height:2px;background:#cbd6c0;overflow:hidden}
+.scroll-story-meter-fill{display:block;height:100%;width:100%;background:#a8653f;transform-origin:left}
+.scroll-story-labels{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.scroll-story-labels>span{color:#78876c;font-size:12px;transition:color 220ms}
+.scroll-story-labels>span.active{color:#a8653f}
+.service-motion{min-width:0;transform-origin:50% 90%;position:relative}
+.service-motion .service-card{height:100%}
+.home-page .service-grid{perspective:1200px}
+.foreground-scroll-ready .culture-nodes:before{transform:scaleX(var(--culture-scroll,1));transform-origin:center}
+.home-page .brand-companion-motion{min-width:0;transform-origin:center}
+.home-page [data-scroll-phrase]{display:inline-block}
+.home-page .hero-visual-track{transform-origin:50% 65%}
+@media(min-width:901px){.home-page .intro-grid{position:relative}.home-page .intro-visual{transform-origin:center}.home-page .services{overflow:clip}.home-page .culture-nodes>li{transform-origin:center 80%}}
+@media(max-width:900px){.home-page .hero-copy,.home-page .hero-visual-track{will-change:auto}.home-page .scroll-story-progress{display:none}.home-page .brand-companion-motion{max-width:320px;width:100%;justify-self:center}.home-page .service-grid{perspective:none}}
+@media(prefers-reduced-motion:reduce){.scroll-title .scroll-letter{opacity:1!important;transform:none!important}.home-page [data-scroll-phrase]{opacity:1!important;transform:none!important}.home-page .scroll-story-progress{display:none}.home-page .service-motion,.home-page .brand-companion-motion{transform:none!important;opacity:1!important}.home-page .culture-nodes:before{transform:none}}

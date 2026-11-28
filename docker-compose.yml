@@ -1,0 +1,10 @@
+services:
+  jindian-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: jindian-web:latest
+    container_name: jindian-web
+    restart: always
+    ports:
+      - "3000:3000"

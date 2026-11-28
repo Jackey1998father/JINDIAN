@@ -1,27 +1,11 @@
 <template>
-  <div id="app">
-    <router-view />
-  </div>
+  <SiteAtmosphere />
+  <Header />
+  <main id="main" tabindex="-1"><RouterView /></main>
+  <Footer />
 </template>
-
 <script setup>
+import Header from './components/Header.vue'
+import Footer from './components/Footer.vue'
+import SiteAtmosphere from './components/SiteAtmosphere.vue'
 </script>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  color: #333;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-#app {
-  min-height: 100vh;
-}
-</style>

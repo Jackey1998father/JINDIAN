@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.gitignore
+*.md
+.codebuddy
+.asset-work
+.rollback-archives
+.verify-build
+.env
+.env.*
